@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tourist Safety Monitoring System</title>
+
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+        <style>
+            /* ==========================================
+   SMART TOURIST SAFETY MONITORING SYSTEM
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f8fc;
+    color:#333;
+}
+
+/* Navigation */
+
+nav{
+    width:100%;
+    background:#0d6efd;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* Hero */
+
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    width:70%;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:15px 40px;
+    border:none;
+    background:#ff9800;
+    color:white;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero button:hover{
+    background:#e68900;
+    transform:scale(1.05);
+}
+
+/* Sections */
+
+section{
+    padding:70px 8%;
+}
+
+section h2{
+    text-align:center;
+    color:#0d6efd;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+/* Form */
+
+form{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+form input,
+form select{
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+form button{
+    width:100%;
+    padding:14px;
+    background:#0d6efd;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+form button:hover{
+    background:#084298;
+}
+
+/* Cards */
+
+.card{
+    background:white;
+    max-width:700px;
+    margin:20px auto;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card p{
+    margin:12px 0;
+    font-size:18px;
+}
+
+/* Grid */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.grid .card{
+    text-align:center;
+}
+
+/* Buttons */
+
+#safety button{
+    display:block;
+    margin:auto;
+    padding:15px 40px;
+    background:#198754;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+#safety button:hover{
+    background:#146c43;
+}
+
+/* SOS Button */
+
+.sos{
+    display:block;
+    margin:auto;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:none;
+    background:red;
+    color:white;
+    font-size:30px;
+    font-weight:bold;
+    cursor:pointer;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+        box-shadow:0 0 0 0 rgba(255,0,0,.7);
+    }
+
+    70%{
+        transform:scale(1.08);
+        box-shadow:0 0 0 25px rgba(255,0,0,0);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+#safeResult,
+#sosMessage{
+    text-align:center;
+    margin-top:25px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* Tips */
+
+#tips ul{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+#tips li{
+    margin:15px 0;
+    font-size:18px;
+}
+
+/* Footer */
+
+footer{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    nav{
+        flex-direction:column;
+        padding:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        margin-top:15px;
+    }
+
+    nav ul li{
+        margin:10px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero p{
+        width:100%;
+        font-size:18px;
+    }
+
+    .sos{
+        width:170px;
+        height:170px;
+        font-size:24px;
+    }
+
+}
+        </style>
+</head>
+
+<body>
+   <script>
+
+// ==========================================
+// SMART TOURIST SAFETY MONITORING SYSTEM
+// ==========================================
+
+// Safe Places
+const safePlaces = [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Ooty",
+    "Kanyakumari"
+];
+
+// Register Tourist
+function registerTourist() {
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let gender = document.getElementById("gender").value;
+    let mobile = document.getElementById("mobile").value;
+    let blood = document.getElementById("blood").value;
+    let location = document.getElementById("location").value;
+    let destination = document.getElementById("destination").value;
+
+    if (
+        name === "" ||
+        age === "" ||
+        mobile === "" ||
+        blood === "" ||
+        location === "" ||
+        destination === ""
+    ) {
+        alert("Please fill all the fields.");
+        return;
+    }
+
+    // Dashboard
+    document.getElementById("dName").innerHTML = name;
+    document.getElementById("dAge").innerHTML = age;
+    document.getElementById("dGender").innerHTML = gender;
+    document.getElementById("dMobile").innerHTML = mobile;
+    document.getElementById("dBlood").innerHTML = blood;
+    document.getElementById("dLocation").innerHTML = location;
+    document.getElementById("dDestination").innerHTML = destination;
+
+    // Trip Summary
+    document.getElementById("sName").innerHTML = name;
+    document.getElementById("sLocation").innerHTML = location;
+    document.getElementById("sDestination").innerHTML = destination;
+
+    alert("Tourist Registered Successfully!");
+}
+
+// Safety Check
+function checkSafety() {
+
+    let location = document.getElementById("dLocation").innerHTML;
+
+    if (location === "---") {
+        alert("Please register first.");
+        return;
+    }
+
+    let result = document.getElementById("safeResult");
+
+    if (safePlaces.includes(location)) {
+
+        result.innerHTML =
+            "✅ " + location + " is a SAFE tourist location.";
+
+        result.style.color = "green";
+
+    } else {
+
+        result.innerHTML =
+            "⚠ " + location + " needs extra caution. Avoid travelling alone at night.";
+
+        result.style.color = "red";
+    }
+}
+
+// SOS Alert
+function sendSOS() {
+
+    let name = document.getElementById("dName").innerHTML;
+    let location = document.getElementById("dLocation").innerHTML;
+
+    if (name === "---") {
+        alert("Please register first.");
+        return;
+    }
+
+    document.getElementById("sosMessage").innerHTML =
+        "🚨 SOS Alert Sent Successfully!<br><br>" +
+        "Tourist: <b>" + name + "</b><br>" +
+        "Location: <b>" + location + "</b><br><br>" +
+        "Police (100), Ambulance (108), and Family have been notified.";
+
+}
+
+</script>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-earth-asia"></i>
+            Smart Tourist Safety
+        </div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#weather">Weather</a></li>
+            <li><a href="#emergency">SOS</a></li>
+            <li><a href="#contacts">Contacts</a></li>
+            <li><a href="#tips">Tips</a></li>
+            <li><a href="#summary">Summary</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home -->
+    <section id="home" class="hero">
+
+        <h1>Smart Tourist Safety Monitoring and Emergency Alert System</h1>
+
+        <p>
+            A smart platform that helps tourists stay safe during travel by
+            providing emergency alerts, weather information, safety checks,
+            emergency contacts and travel guidance.
+        </p>
+
+        <button onclick="document.getElementById('register').scrollIntoView();">
+            Register Now
+        </button>
+
+    </section>
+
+    <!-- Registration -->
+
+    <section id="register">
+
+        <h2>Tourist Registration</h2>
+
+        <form id="touristForm">
+
+            <input type="text" id="name" placeholder="Tourist Name" required>
+
+            <input type="number" id="age" placeholder="Age" required>
+
+            <select id="gender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <input type="text" id="mobile" placeholder="Mobile Number" required>
+
+            <input type="text" id="blood" placeholder="Blood Group" required>
+
+            <input type="text" id="location" placeholder="Current Location" required>
+
+            <input type="text" id="destination" placeholder="Destination" required>
+
+            <button type="button" onclick="registerTourist()">
+                Register Tourist
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Dashboard -->
+
+    <section id="dashboard">
+
+        <h2>Tourist Dashboard</h2>
+
+        <div class="card">
+
+            <p><strong>Name :</strong> <span id="dName">---</span></p>
+
+            <p><strong>Age :</strong> <span id="dAge">---</span></p>
+
+            <p><strong>Gender :</strong> <span id="dGender">---</span></p>
+
+            <p><strong>Mobile :</strong> <span id="dMobile">---</span></p>
+
+            <p><strong>Blood Group :</strong> <span id="dBlood">---</span></p>
+
+            <p><strong>Current Location :</strong> <span id="dLocation">---</span></p>
+
+            <p><strong>Destination :</strong> <span id="dDestination">---</span></p>
+
+        </div>
+
+    </section>
+
+    <!-- Safety -->
+
+    <section id="safety">
+
+        <h2>Location Safety Check</h2>
+
+        <button onclick="checkSafety()">Check Safety</button>
+
+        <h3 id="safeResult"></h3>
+
+    </section>
+
+    <!-- Weather -->
+
+    <section id="weather">
+
+        <h2>Weather Status</h2>
+
+        <div class="card">
+
+            <h3>☀ Sunny</h3>
+
+            <p>Temperature : 31°C</p>
+
+            <p>Rain Chance : 20%</p>
+
+            <p>Travel Status : Safe</p>
+
+        </div>
+
+    </section>
+
+    <!-- SOS -->
+
+    <section id="emergency">
+
+        <h2>Emergency SOS</h2>
+
+        <button class="sos" onclick="sendSOS()">
+
+            🚨 SEND SOS
+
+        </button>
+
+        <h3 id="sosMessage"></h3>
+
+    </section>
+
+    <!-- Contacts -->
+
+    <section id="contacts">
+
+        <h2>Emergency Contacts</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Police</h3>
+                <p>100</p>
+            </div>
+
+            <div class="card">
+                <h3>Ambulance</h3>
+                <p>108</p>
+            </div>
+
+            <div class="card">
+                <h3>Fire Service</h3>
+                <p>101</p>
+            </div>
+
+            <div class="card">
+                <h3>Women Helpline</h3>
+                <p>1091</p>
+            </div>
+
+            <div class="card">
+                <h3>Tourist Helpline</h3>
+                <p>1363</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Tips -->
+
+    <section id="tips">
+
+        <h2>Travel Safety Tips</h2>
+
+        <ul>
+
+            <li>Carry your ID proof.</li>
+
+            <li>Keep emergency contacts saved.</li>
+
+            <li>Avoid isolated places at night.</li>
+
+            <li>Drink clean water.</li>
+
+            <li>Keep your mobile fully charged.</li>
+
+            <li>Share your travel plan with family.</li>
+
+            <li>Carry emergency cash.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- Summary -->
+
+    <section id="summary">
+
+        <h2>Trip Summary</h2>
+
+        <div class="card">
+
+            <p><strong>Name :</strong> <span id="sName">---</span></p>
+
+            <p><strong>Current Location :</strong> <span id="sLocation">---</span></p>
+
+            <p><strong>Destination :</strong> <span id="sDestination">---</span></p>
+
+            <p><strong>Status :</strong> Active</p>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Smart Tourist Safety Monitoring and Emergency Alert System
+
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
